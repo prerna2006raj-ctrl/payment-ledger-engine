@@ -16,7 +16,7 @@ Java 21, Spring Boot, PostgreSQL, Flyway, Docker.
 
 
 
-!\[After Locking](docs/after-locking.png)
+\[!\[After Locking](docs/after-locking.png)](docs/after-locking.png)
 
 
 
