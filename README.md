@@ -12,7 +12,11 @@ Java 21, Spring Boot, PostgreSQL, Flyway, Docker.
 
 
 
-!\[After locking](docs/after-locking.png)
+\## Concurrency Testing
+
+
+
+!\[After Locking](docs/after-locking.png)
 
 
 
