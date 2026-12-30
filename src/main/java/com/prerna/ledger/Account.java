@@ -30,6 +30,12 @@ public class Account {
     public boolean canPay(BigDecimal amount) {
         return allowNegative || balance.compareTo(amount) >= 0;
     }
+    @Column(name = "owner_username", length = 50)
+    private String ownerUsername;
+
+    public void assignOwner(String username) {
+        this.ownerUsername = username;
+    }
 
     public void addToBalance(BigDecimal amount) {
         balance = balance.add(amount);
