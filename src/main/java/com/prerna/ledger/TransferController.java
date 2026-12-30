@@ -17,7 +17,8 @@ public class TransferController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Map<String, Long> create(@Valid @RequestBody TransferRequest request) {
-        return Map.of("transferId", service.transfer(request));
+    public Map<String, Long> create(@RequestHeader("Idempotency-Key") String key,
+            @Valid @RequestBody TransferRequest request) {
+        return Map.of("transferId", service.transferOnce(key, request));
     }
 }

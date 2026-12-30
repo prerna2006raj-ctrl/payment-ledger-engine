@@ -5,7 +5,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
+import java.util.List;
 @Service
 public class TransferService {
 
@@ -18,7 +18,35 @@ public class TransferService {
     }
 
     @Transactional
-    public Long transfer(TransferRequest r) {
+    public Long transferOnce(String key, TransferRequest r) {
+        if (key.isBlank() || key.length() > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Bad key");
+        }
+        int claimed = jdbc.update(
+                "INSERT INTO idempotency_keys (idem_key) VALUES (?) ON CONFLICT DO NOTHING", key);
+        if (claimed == 0) {
+            return replay(key, r);
+        }
+        Long id = transfer(r);
+        jdbc.update("UPDATE idempotency_keys SET transfer_id = ? WHERE idem_key = ?", id, key);
+        return id;
+    }
+
+    private Long replay(String key, TransferRequest r) {
+        List<Long> ids = jdbc.queryForList(
+                "SELECT t.id FROM idempotency_keys k JOIN transfers t ON t.id = k.transfer_id "
+                        + "WHERE k.idem_key = ? AND t.from_account_id = ? "
+                        + "AND t.to_account_id = ? AND t.amount = ?",
+                Long.class, key, r.fromAccountId(), r.toAccountId(), r.amount());
+        if (ids.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT,
+                    "Key already used for a different payment");
+        }
+        return ids.get(0);
+    }
+    
+    
+    private Long transfer(TransferRequest r) {
         Long a = r.fromAccountId();
         Long b = r.toAccountId();
         if (a.equals(b)) {
