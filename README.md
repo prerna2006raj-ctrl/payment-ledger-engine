@@ -11,6 +11,8 @@
 - Testcontainers test: 500 identical requests (50 threads) create one payment.
 - Clear error messages for refused requests.
 - Paginated account statements.
+- Login with Spring Security (BCrypt); only an account's owner can view it or send from it.
+- Demo users and passwords are for local practice only.
 
 ## Concurrency Testing
 
