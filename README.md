@@ -7,6 +7,8 @@
 - Fixed a concurrent overspending bug with ordered row locks.
 - Idempotency keys: repeated requests are paid only once.
 - Testcontainers test: 500 identical requests (50 threads) create one payment.
+- Clear error messages for refused requests.
+- Paginated account statements.
 
 ## Concurrency Testing
 
