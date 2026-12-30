@@ -5,6 +5,8 @@
 ### Features
 - Double-entry, append-only journal.
 - Fixed a concurrent overspending bug with ordered row locks.
+- Idempotency keys: repeated requests are paid only once.
+- Testcontainers test: 500 identical requests (50 threads) create one payment.
 
 ## Concurrency Testing
 
@@ -18,9 +20,7 @@ Sent 20 parallel transfers of ₹100 from an account holding ₹500.
 
 An earlier run without locks let 10 payments of ₹100 succeed from ₹400.
 
-### Planned Features
-- Idempotency keys.
-- Testcontainers tests.
+
 
 
 
