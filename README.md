@@ -10,6 +10,14 @@
 
 [![After Locking](docs/after-locking.png)](docs/after-locking.png)
 
+Sent 20 parallel transfers of ₹100 from an account holding ₹500.
+
+| | Successful | Refused | Result |
+|---|---|---|---|
+| With row locks | 5 | 15 | Balances match the journal |
+
+An earlier run without locks let 10 payments of ₹100 succeed from ₹400.
+
 ### Planned Features
 - Idempotency keys.
 - Testcontainers tests.
