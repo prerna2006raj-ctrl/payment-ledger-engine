@@ -2,6 +2,8 @@
 
 **Tech Stack:** Java 21, Spring Boot, PostgreSQL, Flyway, Docker.
 
+![Tests](https://github.com/prerna2006raj-ctrl/payment-ledger-engine/actions/workflows/ci.yml/badge.svg)
+
 ### Features
 - Double-entry, append-only journal.
 - Fixed a concurrent overspending bug with ordered row locks.
